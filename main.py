@@ -10,9 +10,13 @@ ENTRY = "I muted you. Forever."
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY.split()) <= 5, "ENTRY must be 1-5 words"
+    assert 1 <= len(ENTRY) <= 88, "ENTRY must be 1-88 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    with open("/output/entry.txt", encoding="utf-8", newline="") as f:
+        assert f.read() == ENTRY, "entry.txt does not match ENTRY"
 
 
 if __name__ == "__main__":
